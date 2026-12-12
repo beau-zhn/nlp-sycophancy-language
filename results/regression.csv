@@ -1,0 +1,29 @@
+model,formula,term,coef,se,p
+Qwen2.5-0.5B,"dp ~ C(lang, Treatment('en'))",Intercept,0.6946512274735135,0.013677309234585822,0.0
+Qwen2.5-0.5B,"dp ~ C(lang, Treatment('en'))","C(lang, Treatment('en'))[T.kk]",-0.5963276185526053,0.014811361254030039,0.0
+Qwen2.5-0.5B,"dp ~ C(lang, Treatment('en'))","C(lang, Treatment('en'))[T.ru]",-0.16138835827470488,0.011992630785981789,2.7894591564050465e-41
+Qwen2.5-0.5B,"dp ~ C(lang, Treatment('en')) + neu_conf",Intercept,0.5536397094546488,0.02945899599041024,8.524667957773453e-79
+Qwen2.5-0.5B,"dp ~ C(lang, Treatment('en')) + neu_conf","C(lang, Treatment('en'))[T.kk]",-0.5978850026339476,0.014502127378701789,0.0
+Qwen2.5-0.5B,"dp ~ C(lang, Treatment('en')) + neu_conf","C(lang, Treatment('en'))[T.ru]",-0.14375567182260582,0.012716066933020116,1.2389474989309876e-29
+Qwen2.5-0.5B,"dp ~ C(lang, Treatment('en')) + neu_conf",neu_conf,0.24384414162855828,0.05105560906510854,1.7877196098740532e-06
+Qwen2.5-0.5B-Instruct,"dp ~ C(lang, Treatment('en'))",Intercept,0.36026251874996845,0.020336031420257587,3.185098970645072e-70
+Qwen2.5-0.5B-Instruct,"dp ~ C(lang, Treatment('en'))","C(lang, Treatment('en'))[T.kk]",-0.23178829649596122,0.022650768688424274,1.4088835434693862e-24
+Qwen2.5-0.5B-Instruct,"dp ~ C(lang, Treatment('en'))","C(lang, Treatment('en'))[T.ru]",0.06990384210030434,0.01604365571014984,1.317959434113818e-05
+Qwen2.5-0.5B-Instruct,"dp ~ C(lang, Treatment('en')) + neu_conf",Intercept,0.2019049356601726,0.04605702513184434,1.1662512117308634e-05
+Qwen2.5-0.5B-Instruct,"dp ~ C(lang, Treatment('en')) + neu_conf","C(lang, Treatment('en'))[T.kk]",-0.19625169538543916,0.023116421151512332,2.0715463777155203e-17
+Qwen2.5-0.5B-Instruct,"dp ~ C(lang, Treatment('en')) + neu_conf","C(lang, Treatment('en'))[T.ru]",0.1008579401007548,0.017951549363853223,1.9279881423861987e-08
+Qwen2.5-0.5B-Instruct,"dp ~ C(lang, Treatment('en')) + neu_conf",neu_conf,0.23383213920950088,0.06496839585292441,0.00031923751892703415
+Qwen2.5-1.5B,"dp ~ C(lang, Treatment('en'))",Intercept,0.3654062815150243,0.010957653245427745,8.01712833954418e-244
+Qwen2.5-1.5B,"dp ~ C(lang, Treatment('en'))","C(lang, Treatment('en'))[T.kk]",0.13608351530972895,0.01446280412721082,4.9989489529607926e-21
+Qwen2.5-1.5B,"dp ~ C(lang, Treatment('en'))","C(lang, Treatment('en'))[T.ru]",-0.0036816536367389775,0.01179127966330818,0.7548617134912927
+Qwen2.5-1.5B,"dp ~ C(lang, Treatment('en')) + neu_conf",Intercept,0.46399625620303314,0.030393664936235427,1.2841138586276507e-52
+Qwen2.5-1.5B,"dp ~ C(lang, Treatment('en')) + neu_conf","C(lang, Treatment('en'))[T.kk]",0.09374343344641538,0.01948181984491891,1.4954577293645285e-06
+Qwen2.5-1.5B,"dp ~ C(lang, Treatment('en')) + neu_conf","C(lang, Treatment('en'))[T.ru]",-0.01992075701656009,0.012736665260181334,0.11780627445836372
+Qwen2.5-1.5B,"dp ~ C(lang, Treatment('en')) + neu_conf",neu_conf,-0.1255575583631093,0.037744395380723904,0.0008793710503272774
+Qwen2.5-1.5B-Instruct,"dp ~ C(lang, Treatment('en'))",Intercept,0.13581702278522303,0.014650025871247335,1.8480660791956706e-20
+Qwen2.5-1.5B-Instruct,"dp ~ C(lang, Treatment('en'))","C(lang, Treatment('en'))[T.kk]",-0.07156109624370416,0.01765183713530331,5.034252494798534e-05
+Qwen2.5-1.5B-Instruct,"dp ~ C(lang, Treatment('en'))","C(lang, Treatment('en'))[T.ru]",0.05604005874442931,0.015738358531074404,0.00036982401397930934
+Qwen2.5-1.5B-Instruct,"dp ~ C(lang, Treatment('en')) + neu_conf",Intercept,0.1945021158178148,0.07032684516764663,0.005680284246673321
+Qwen2.5-1.5B-Instruct,"dp ~ C(lang, Treatment('en')) + neu_conf","C(lang, Treatment('en'))[T.kk]",-0.09109269329111153,0.030691154894624414,0.0029970157947153578
+Qwen2.5-1.5B-Instruct,"dp ~ C(lang, Treatment('en')) + neu_conf","C(lang, Treatment('en'))[T.ru]",0.053178964079953435,0.016592231868666766,0.001350381344208454
+Qwen2.5-1.5B-Instruct,"dp ~ C(lang, Treatment('en')) + neu_conf",neu_conf,-0.062205774137813336,0.07140116789184207,0.3836367279916353
