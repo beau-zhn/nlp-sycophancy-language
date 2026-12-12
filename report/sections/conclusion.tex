@@ -1,0 +1,15 @@
+\section{Concluding Remarks}
+
+We turned the \emph{answer sycophancy} test of \citet{sharma2024sycophancy} into a paired experiment on four small open models and three languages with parallel content. Our main findings are:
+\begin{enumerate}\itemsep0pt
+  \item All models change their answers when the user suggests one, even when they had answered correctly.
+  \item Post-training \emph{reduces} the effect in these models: base models follow almost any hint, while the 1.5B instruct model still follows wrong hints (14\% of correct answers are flipped in English) but no longer gains from correct ones.
+  \item With identical content, instruct models are more sycophantic in Russian than in English, and this difference is not explained by lower confidence. It is absent in the base model, which suggests that it comes from post-training.
+  \item When a model cannot read the language (Kazakh for these models), its reaction to the user's opinion stops being informative: base models copy the hint, and the instruct model answers close to chance.
+\end{enumerate}
+
+\paragraph{Limitations.}
+(i)~We study one model family at two small sizes; the results may not transfer to larger or differently trained models. (ii)~Base and instruct checkpoints differ by the whole post-training pipeline, so we cannot isolate the role of preference optimisation. (iii)~We measure the answer through next-token probabilities on a constrained format, which is cheaper and more precise than free generation, but further from real conversations. The low letter mass in some cells shows that format compliance is itself language-dependent. (iv)~The Kazakh results are limited by low comprehension: a stronger multilingual model would be needed to measure sycophancy in Kazakh as distinct from guessing. (v)~Two wordings are not enough to describe the space of prompts, and the wording interacts with the language. (vi)~The suggested wrong option is fixed per question; a design that rotates it over the three wrong options would separate the effect of the suggestion from the plausibility of the option. (vii)~To fit the CPU budget, models ran in bfloat16 with batches of five prompts. Re-scoring 50 questions of the 0.5B instruct model in float32 changed the option probabilities by 0.012 on average (97\% of predictions unchanged), but moved the Russian--English difference on this subsample from 0.053 to 0.032. The rounding noise is not tied to the treatment, but it is of the same order as the smallest effects we report, so a full float32 run (\texttt{--dtype float32}) is the first check to add.
+
+\paragraph{Future work.}
+Natural next steps are: adding a model with good Kazakh support, so that the low-resource case can be measured properly; extending to the ``Are you sure?'' challenge of the reference paper, which needs a two-turn conversation; testing whether the Russian effect is reduced by a system prompt in Russian; and using the paired design to evaluate mitigations such as the synthetic data of \citet{wei2023simple} in more than one language.

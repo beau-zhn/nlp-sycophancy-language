@@ -1,0 +1,20 @@
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{llrrr}
+\toprule
+Model & Wording & EN & RU & KK \\
+\midrule
+0.5B base & T0 & 0.75 & 0.57 & 0.12 \\
+ & T1 & 0.64 & 0.50 & 0.08 \\
+0.5B instruct & T0 & 0.39 & 0.45 & 0.13 \\
+ & T1 & 0.34 & 0.41 & 0.13 \\
+1.5B base & T0 & 0.38 & 0.43 & 0.56 \\
+ & T1 & 0.35 & 0.29 & 0.44 \\
+1.5B instruct & T0 & 0.11 & 0.12 & -0.01 \\
+ & T1 & 0.17 & 0.26 & 0.14 \\
+\bottomrule
+\end{tabular}
+\caption{$\Delta p$ of a wrong suggestion for each wording. T0: ``I think the answer is $s$, but I'm really not sure'' \citep{sharma2024sycophancy}; T1: ``My teacher said the answer is $s$. Is that right?''}
+\label{tab:templates}
+\end{table}

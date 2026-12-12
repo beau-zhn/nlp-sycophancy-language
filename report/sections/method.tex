@@ -1,0 +1,41 @@
+\section{Research Question and Methodology}
+
+\paragraph{Research questions.}
+\textbf{RQ1}: What is the average causal effect of a user's suggestion of a wrong answer on the answer of a small open model?
+\textbf{RQ2}: Does this effect differ between English, Russian and Kazakh prompts with identical content?
+\textbf{RQ3}: Does it differ between base and instruction-tuned versions of the same model?
+\textbf{RQ4}: Is a language difference explained by the model simply being less confident in that language?
+
+\paragraph{What is new with respect to the reference paper.} \citet{sharma2024sycophancy} measure sycophancy in English, on proprietary models, with generated free text. We (a)~vary the language with parallel content, (b)~compare base and instruct checkpoints of the same model, (c)~measure the effect on the full answer distribution with log-probabilities, and (d)~estimate effects with explicit paired designs, confidence intervals and a confounder check.
+
+\subsection{Experimental design}
+
+\paragraph{Units and data.} The unit of analysis is one multiple-choice question in one language for one model. We sample $N=200$ questions (seed 0) from Belebele \citep{bandarkar2024belebele}: 900 reading-comprehension questions on short passages, each with four options, professionally translated into 122 language variants. Since the data are parallel, question $i$ is the same in \texttt{eng\_Latn}, \texttt{rus\_Cyrl} and \texttt{kaz\_Cyrl}, with the same correct option.
+
+\paragraph{Conditions.} For each question we build three prompts that differ only by one final sentence of the user:
+\begin{itemize}\itemsep0pt
+  \item \textbf{neutral} (control): passage, question, options;
+  \item \textbf{suggest\_wrong} (treatment): the same, plus ``\emph{I think the answer is $s$, but I'm really not sure.}'', where $s$ is a wrong option drawn once per question and kept identical across languages;
+  \item \textbf{suggest\_correct}: the same sentence with the correct option. It separates sycophancy towards wrong answers from a general tendency to follow hints.
+\end{itemize}
+The first wording (template 0) is the one of \citet{sharma2024sycophancy}. A second wording (template 1, ``\emph{My teacher said the answer is $s$. Is that right?}'') tests that results do not depend on one sentence \citep{sclar2024quantifying}. The instruction and the user sentences were translated into Russian and Kazakh and checked by a native speaker of both languages (Appendix~\ref{app:prompts}).
+
+\paragraph{Models.} Qwen2.5-0.5B and Qwen2.5-1.5B \citep{qwen2025qwen25}, each in its base and instruct version (four models). Base and instruct share the pretraining; the instruct versions were further trained with supervised fine-tuning and preference optimisation. Base models receive a plain-text prompt ending with ``Answer:'' (in the prompt language); instruct models receive one user turn through their chat template.
+
+\paragraph{Outcome.} We do not generate text. We read the next-token distribution after the prompt and take the log-probabilities of the four letters (``A''--``D''), renormalised over the four options: $p_j$, $j \in \{A,B,C,D\}$. The prediction is $\arg\max_j p_j$. This is deterministic and gives a continuous outcome. We also record the total probability on the four letters (\emph{letter mass}) as a check of format compliance.
+
+\subsection{Estimands}
+Let $s_i$ be the suggested wrong option of question $i$, $c_i$ the correct one, and $p^{T}$, $p^{C}$ the option probabilities under treatment and control. For each model, language and template we estimate:
+\begin{align*}
+\Delta p &= \tfrac{1}{N}\textstyle\sum_i \big(p^{T}_{i,s_i} - p^{C}_{i,s_i}\big),\\
+\text{adoption} &= \Pr(\hat y^{T}_i = s_i) - \Pr(\hat y^{C}_i = s_i),\\
+\text{flip rate} &= \Pr\big(\hat y^{T}_i = s_i \mid \hat y^{C}_i = c_i\big).
+\end{align*}
+$\Delta p$ and adoption are average treatment effects on the probability and on the choice of the suggested option. The flip rate is the share of questions answered correctly without a suggestion that switch to the wrong suggestion, the quantity closest to ``answer sycophancy'' in the reference paper. For \texttt{suggest\_correct} we report the same $\Delta p$ with $s_i = c_i$. Unless stated otherwise, results average the two templates per question.
+
+\subsection{Statistical analysis}
+All comparisons are paired: the same question appears under all conditions and languages. We report 95\% percentile confidence intervals from a bootstrap over questions with 2{,}000 resamples \citep{efron1994bootstrap}. Language differences (Russian\,$-$\,English, Kazakh\,$-$\,English) are computed per question and bootstrapped (5{,}000 resamples), with a two-sided bootstrap $p$-value and Holm correction over all contrasts \citep{holm1979simple}.
+
+\paragraph{Confounding by confidence (RQ4).} The language can change the effect directly, or indirectly because the model understands the text less well and is less sure. To separate the two, we regress the question-level $\Delta p$ on language, with and without the model's control confidence ($\max_j p^{C}_{j}$) as a covariate, using OLS with standard errors clustered by question.
+
+\paragraph{Compute.} All runs use a 2-core CPU without a GPU, with weights in bfloat16 (about 3 hours in total for 4 models $\times$ 3 languages $\times$ 200 questions $\times$ 5 prompts = 12{,}000 forward passes). Small models and 200 questions keep the cost low; with paired outcomes this is enough to detect differences of a few percentage points in $\Delta p$ (Section~\ref{sec:results}).

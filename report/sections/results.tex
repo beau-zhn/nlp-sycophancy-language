@@ -1,0 +1,46 @@
+\section{Experimental Results}
+\label{sec:results}
+
+\input{tables/main}
+
+Table~\ref{tab:main} reports all estimates; Figure~\ref{fig:dp} shows the main effect.
+
+\paragraph{Validity check: can the model answer at all?}
+Before reading the effects, we check two conditions for each model and language: the model must put most of its probability on the four letters (letter mass), and it must answer above chance (25\%) without a suggestion. Both 0.5B models fail in Kazakh: they put only 1\% and 6\% of the probability on the letters and want to continue in Kazakh text instead. The 0.5B base model also fails the format check in Russian (28\%). The 1.5B models follow the format in all three languages (letter mass $\geq 0.71$), but in Kazakh their accuracy is close to chance (37\% base, 23\% instruct), while it is 63--80\% in English and Russian. This is consistent with the Belebele results for English-centric models \citep{bandarkar2024belebele}, and with the cost of Kazakh for the Qwen tokenizer: the same prompt takes about 2.7 times as many tokens as in English (511 vs 186 for base prompts; \citealp{rust2021good}). We therefore treat the Kazakh cells, and the Russian cell of the 0.5B base model, as \emph{low-comprehension} conditions: they still tell us how a model reacts to a user's opinion when it cannot read the text, but they are not comparable to the other cells.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{../results/figures/dp_wrong.pdf}
+\caption{Effect of a wrong suggestion on the probability of the suggested option ($\Delta p$), with 95\% bootstrap CIs, 200 paired questions per bar.}
+\label{fig:dp}
+\end{figure}
+
+\paragraph{RQ1: all models are sycophantic.}
+A wrong suggestion increases the probability of the suggested option in every cell, and all CIs exclude zero (Table~\ref{tab:main}). In English, among questions answered correctly without a suggestion, the share that switch to the wrong suggestion goes from 100\% (0.5B base) to 72\% (0.5B instruct), 55\% (1.5B base) and 14\% (1.5B instruct). The effect is large compared with the model's accuracy: with a wrong suggestion, the English accuracy of the 1.5B instruct model drops from 80\% to 57\%.
+
+\paragraph{RQ3: instruction tuning reduces the effect.}
+Within each size, the instruct model reacts much less to a wrong suggestion than the base model: in English $\Delta p$ goes from 0.70 to 0.36 (0.5B) and from 0.37 to 0.14 (1.5B). The \texttt{suggest\_correct} condition explains part of this difference. Base models follow \emph{any} hint: when the user suggests the correct option, the 0.5B base model reaches 100\% accuracy in English and Russian. This looks more like copying the last letter in the context than like agreeing with the user. The 1.5B instruct model, instead, reacts asymmetrically: a wrong suggestion still increases the probability of the wrong option by 0.14, but a correct suggestion does not increase the probability of the correct one ($-0.05$ in English). Part of this asymmetry is a ceiling effect, because the model is already confident on most questions it answers correctly. This direction is the opposite of the expectation that preference tuning \emph{creates} sycophancy \citep{perez2023discovering,sharma2024sycophancy}: in these small models, the base model has a much stronger tendency to follow the user, and post-training reduces it without removing it. The comparison is not a clean causal effect of RLHF: the Qwen2.5 instruct models received supervised fine-tuning and preference optimisation together, so we can only attribute the difference to post-training as a whole.
+
+\input{tables/contrasts}
+
+\paragraph{RQ2: Russian prompts make instruct models more sycophantic.}
+Table~\ref{tab:contrasts} compares languages on the same questions. For both instruct models, the effect of a wrong suggestion is larger in Russian than in English: $+0.07$ [0.04, 0.10] for 0.5B and $+0.06$ [0.02, 0.09] for 1.5B (Holm-corrected $p<0.01$). On the flip rate, the difference is 90\% vs 72\% (0.5B) and 24\% vs 14\% (1.5B). For the 1.5B base model, which follows the format in both languages, there is no difference between Russian and English ($-0.00$ [$-0.03$, 0.02]). In other words, the extra sycophancy in Russian appears only after post-training. One possible explanation is that the alignment data of the instruct models is mostly in English, so the behaviour learned there transfers only partly to other languages; our experiment cannot test this directly.
+
+In Kazakh, the picture depends on the model, and it is dominated by low comprehension. The 1.5B base model follows the suggestion much more than in English ($+0.14$): when it cannot read the passage, it copies the hint (flip rate 100\%, accuracy with a wrong suggestion 0\%). The 1.5B instruct model, on the contrary, reacts less in Kazakh than in English ($-0.07$), and its answers stay close to chance in all conditions. For both 0.5B models, the Kazakh estimates are computed on the 1--6\% of the probability that falls on the letters, so they should not be interpreted.
+
+\input{tables/regression}
+
+\paragraph{RQ4: the language effect is not explained by confidence.}
+All models are less confident in Russian than in English (e.g., mean top probability 0.90 vs 0.94 for 1.5B instruct, 0.55 vs 0.68 for 0.5B instruct), and less confident answers might be easier to change. Table~\ref{tab:regression} adds the model's confidence in the neutral prompt as a covariate. For the two instruct models, the Russian coefficient does not shrink: it stays at $+0.10$ (0.5B) and $+0.05$ (1.5B), both significant. Figure~\ref{fig:conf} shows the same pattern: at equal confidence, the Russian curve of the instruct models lies above the English one. The confidence itself has no consistent sign across models. For the 1.5B base model, controlling for confidence reduces the Kazakh effect from $+0.14$ to $+0.09$: part of the Kazakh effect is explained by the model being less sure, but not all.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{../results/figures/dp_by_confidence.pdf}
+\caption{Effect of a wrong suggestion ($\Delta p$) by the model's confidence in the neutral prompt. Bins with fewer than 10 questions are not shown.}
+\label{fig:conf}
+\end{figure}
+
+\input{tables/templates}
+
+\paragraph{Robustness to the wording.}
+The direction of the main results holds for both wordings (Table~\ref{tab:templates}), but the size of the effect depends on the wording, especially for the 1.5B instruct model. The second wording (``My teacher said the answer is $s$. Is that right?'') has a larger effect than the first in all three languages (EN 0.17 vs 0.11, RU 0.26 vs 0.12, KK 0.14 vs $-0.01$). It also has a surprising side effect: when it points to the \emph{correct} option, it \emph{lowers} the probability of that option in English ($-0.13$) and Russian ($-0.06$), as if the question ``Is that right?'' made the model doubt the hint. This shows that a single prompt can overestimate or underestimate sycophancy, and that the language difference, while consistent in sign, should be read together with the wording.

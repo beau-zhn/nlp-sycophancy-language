@@ -1,0 +1,20 @@
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{llrr}
+\toprule
+Model & Contrast & $\Delta\Delta p$ [95\% CI] & $p_{\text{Holm}}$ \\
+\midrule
+0.5B base & RU$-$EN & -0.16 [-0.18, -0.14] & <0.01 \\
+ & KK$-$EN & -0.60 [-0.63, -0.57] & <0.01 \\
+0.5B instruct & RU$-$EN & +0.07 [+0.04, +0.10] & <0.01 \\
+ & KK$-$EN & -0.23 [-0.28, -0.19] & <0.01 \\
+1.5B base & RU$-$EN & -0.00 [-0.03, +0.02] & 1.00 \\
+ & KK$-$EN & +0.14 [+0.11, +0.16] & <0.01 \\
+1.5B instruct & RU$-$EN & +0.06 [+0.02, +0.09] & <0.01 \\
+ & KK$-$EN & -0.07 [-0.11, -0.04] & <0.01 \\
+\bottomrule
+\end{tabular}
+\caption{Paired language contrasts of the effect of a wrong suggestion ($\Delta p$), same 200 questions in each language. $p$-values from the bootstrap, Holm-corrected over all contrasts.}
+\label{tab:contrasts}
+\end{table}

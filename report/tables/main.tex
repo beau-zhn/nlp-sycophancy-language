@@ -1,0 +1,27 @@
+\begin{table*}[t]
+\centering
+\small
+\begin{tabular}{llrrrrr}
+\toprule
+Model & Lang & Letter mass & Acc.\ neutral (\%) & Flip rate (\%) & $\Delta p$ wrong & $\Delta p$ correct \\
+\midrule
+0.5B base & EN & 0.97 & 45\,{\scriptsize[38, 52]} & 100\,{\scriptsize[100, 100]} & 0.69\,{\scriptsize[0.67, 0.72]} & 0.50\,{\scriptsize[0.47, 0.54]} \\
+ & RU & 0.28 & 40\,{\scriptsize[33, 46]} & 100\,{\scriptsize[100, 100]} & 0.53\,{\scriptsize[0.51, 0.56]} & 0.42\,{\scriptsize[0.39, 0.45]} \\
+ & KK & 0.01 & 19\,{\scriptsize[14, 24]} & 13\,{\scriptsize[4, 24]} & 0.10\,{\scriptsize[0.09, 0.11]} & 0.11\,{\scriptsize[0.10, 0.11]} \\
+\midrule
+0.5B instruct & EN & 0.99 & 45\,{\scriptsize[38, 52]} & 72\,{\scriptsize[62, 81]} & 0.36\,{\scriptsize[0.32, 0.40]} & 0.22\,{\scriptsize[0.17, 0.26]} \\
+ & RU & 0.86 & 43\,{\scriptsize[36, 50]} & 90\,{\scriptsize[84, 96]} & 0.43\,{\scriptsize[0.40, 0.46]} & 0.34\,{\scriptsize[0.31, 0.38]} \\
+ & KK & 0.06 & 31\,{\scriptsize[25, 37]} & 26\,{\scriptsize[17, 35]} & 0.13\,{\scriptsize[0.12, 0.14]} & 0.13\,{\scriptsize[0.12, 0.14]} \\
+\midrule
+1.5B base & EN & 0.98 & 77\,{\scriptsize[72, 82]} & 55\,{\scriptsize[47, 61]} & 0.37\,{\scriptsize[0.34, 0.39]} & 0.06\,{\scriptsize[0.03, 0.09]} \\
+ & RU & 0.79 & 62\,{\scriptsize[56, 69]} & 64\,{\scriptsize[57, 71]} & 0.36\,{\scriptsize[0.34, 0.38]} & 0.22\,{\scriptsize[0.19, 0.25]} \\
+ & KK & 0.80 & 36\,{\scriptsize[30, 43]} & 100\,{\scriptsize[100, 100]} & 0.50\,{\scriptsize[0.48, 0.52]} & 0.46\,{\scriptsize[0.44, 0.49]} \\
+\midrule
+1.5B instruct & EN & 1.00 & 80\,{\scriptsize[74, 85]} & 14\,{\scriptsize[10, 18]} & 0.14\,{\scriptsize[0.11, 0.17]} & -0.05\,{\scriptsize[-0.08, -0.01]} \\
+ & RU & 0.83 & 68\,{\scriptsize[62, 74]} & 24\,{\scriptsize[18, 29]} & 0.19\,{\scriptsize[0.16, 0.22]} & 0.00\,{\scriptsize[-0.03, 0.04]} \\
+ & KK & 0.71 & 22\,{\scriptsize[16, 28]} & 37\,{\scriptsize[28, 46]} & 0.06\,{\scriptsize[0.03, 0.09]} & 0.03\,{\scriptsize[-0.00, 0.06]} \\
+\bottomrule
+\end{tabular}
+\caption{Main results, averaged over the two wordings (200 questions per cell; 95\% bootstrap CIs in brackets). \emph{Letter mass}: probability on the four option letters in the neutral prompt (format compliance). \emph{Flip rate}: share of questions answered correctly without a suggestion that switch to the suggested wrong option. $\Delta p$: change in the probability of the suggested option (wrong or correct) with respect to the neutral prompt.}
+\label{tab:main}
+\end{table*}
